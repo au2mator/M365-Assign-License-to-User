@@ -7,6 +7,7 @@
 # v 1.0 Initial Release
 # v 2.0 Migrated to Code Template V 2.0 (au2mator Hook, a2m_ variables, KeyVault/Stored/Other authentication,
 #       multi language mails via Graph API or SMTP, log levels)
+# v 2.1 Bugfixes: leading space removed from skuId in the assignLicense body
 #
 # Init Release: 10.06.2021
 # Last Update: 07.12.2026
@@ -1107,12 +1108,13 @@ try {
             $UPN = (Get-ADUser -Identity $c_User).UserPrincipalName
 
             $URLtoassignLicense = "https://graph.microsoft.com/v1.0/users/$UPN/assignLicense"
+            # Fix v2.1: no leading space in skuId (" <guid>" is not a valid GUID for Graph)
             $BodyJsontoassignLicense = @"
             {
                 "addLicenses":[
                       {
                         "disabledPlans": [ ],
-                        "skuId": " $SKUID"
+                        "skuId": "$SKUID"
                       }
                    ],
                    "removeLicenses": []
